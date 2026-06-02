@@ -1,0 +1,30 @@
+{
+  "name": "rfy-inventory-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run db:ensure && concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "test": "npm run test --workspace backend && npm run test --workspace frontend",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "db:setup": "prisma generate && tsx prisma/setup-db.ts",
+    "db:ensure": "tsx prisma/setup-db.ts",
+    "prisma:seed": "tsx prisma/seed.ts"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "@prisma/client": "6.8.2",
+    "concurrently": "^9.1.2",
+    "prisma": "6.8.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

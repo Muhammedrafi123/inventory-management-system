@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum MovementType {
+  SALE
+  STOCK_IN
+  ADJUSTMENT
+}
+
+model Product {
+  id                Int             @id @default(autoincrement())
+  name              String
+  sku               String          @unique
+  description       String?
+  price             Decimal
+  stockQuantity     Int             @default(0) @map("stock_quantity")
+  lowStockThreshold Int             @default(5) @map("low_stock_threshold")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+  sales             Sale[]
+  stockMovements    StockMovement[]
+
+  @@map("products")
+}
+
+model Sale {
+  id           Int      @id @default(autoincrement())
+  productId    Int      @map("product_id")
+  quantitySold Int      @map("quantity_sold")
+  unitPrice    Decimal  @map("unit_price")
+  totalAmount  Decimal  @map("total_amount")
+  notes        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  product      Product  @relation(fields: [productId], references: [id])
+
+  @@map("sales")
+}
+
+model StockMovement {
+  id            Int          @id @default(autoincrement())
+  productId     Int          @map("product_id")
+  movementType  MovementType @map("movement_type")
+  quantityDelta Int          @map("quantity_delta")
+  referenceId   Int?         @map("reference_id")
+  unitPrice     Decimal?     @map("unit_price")
+  notes         String?
+  createdAt     DateTime     @default(now()) @map("created_at")
+  product       Product      @relation(fields: [productId], references: [id])
+
+  @@map("stock_movements")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  entityType String   @map("entity_type")
+  entityId   Int      @map("entity_id")
+  action     String
+  actor      String?  @default("system")
+  changes    String
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}

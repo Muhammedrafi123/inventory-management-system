@@ -1,0 +1,223 @@
+
+> rfy-inventory-management-system@1.0.0 dev
+> npm run db:setup && concurrently "npm run dev --workspace backend" "npm run dev --workspace frontend"
+
+
+> rfy-inventory-management-system@1.0.0 db:setup
+> prisma generate && tsx prisma/setup-db.ts
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.8.2) to .\node_modules\@prisma\client in 96ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+[0] 
+[0] > backend@1.0.0 dev
+[0] > tsx watch src/server.ts
+[0] 
+[1] 
+[1] > frontend@1.0.0 dev
+[1] > vite --host 0.0.0.0
+[1] 
+[1] 
+[1]   [32m[1mVITE[22m v6.4.3[39m  [2mready in [0m[1m672[22m[2m[0m ms[22m
+[1] 
+[1]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[1]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.100.160:[1m5173[22m/[39m
+[0] API server running on http://localhost:4000
+[1] [2m12:55:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ new dependencies optimized: [33mreact/jsx-dev-runtime[32m[39m
+[1] [2m12:55:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ optimized dependencies changed. reloading[39m
+[1] [2m1:04:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m1:04:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m1:05:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m1:05:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[0] 1:05:50 PM [tsx] change in ./src\db.ts Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ⌁ auth for agents [www.vestauth.com]
+[0] ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[0] API server running on http://localhost:4000
+[0] 1:10:08 PM [tsx] change in ./..\node_modules\.prisma\client\index.js Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ override existing { override: true }
+[0] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[0] API server running on http://localhost:4000
+[1] [2m1:11:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/formatters.test.ts[22m
+[0] PrismaClientKnownRequestError: 
+[0] Invalid `prisma.product.delete()` invocation in
+[0] C:\rfy inventory management system\backend\src\services\product.service.ts:101:26
+[0] 
+[0]    98   throw new ConflictError("CANNOT_DELETE_PRODUCT", "This product has sales history and cannot be deleted.");
+[0]    99 }
+[0]   100 
+[0] → 101 await prisma.product.delete(
+[0] Foreign key constraint violated on the foreign key
+[0]     at Zn.handleRequestError (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:121:7459)
+[0]     at Zn.handleAndLogRequestError (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:121:6784)
+[0]     at Zn.request (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:121:6491)
+[0]     at async l (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:130:9778)
+[0]     at async Function.delete (C:\rfy inventory management system\backend\src\services\product.service.ts:101:5)
+[0]     at async delete (C:\rfy inventory management system\backend\src\controllers\products.controller.ts:31:18) {
+[0]   code: 'P2003',
+[0]   meta: { modelName: 'Product', constraint: null },
+[0]   clientVersion: '6.8.2'
+[0] }
+[0] 1:13:52 PM [tsx] change in ./src\services\product.service.ts Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ◈ secrets for agents [www.dotenvx.com]
+[0] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[0] API server running on http://localhost:4000
+[0] 1:20:48 PM [tsx] change in ./..\node_modules\.prisma\client\index.js Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ◈ secrets for agents [www.dotenvx.com]
+[0] ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[0] API server running on http://localhost:4000
+[0] PrismaClientValidationError: 
+[0] Invalid `prisma.product.findUnique()` invocation in
+[0] C:\rfy inventory management system\backend\src\services\product.service.ts:40:42
+[0] 
+[0]   37 }
+[0]   38 
+[0]   39 static async get(id: number) {
+[0] → 40   const product = await prisma.product.findUnique({
+[0]          where: {
+[0]        +   id: Int
+[0]          },
+[0]          include: {
+[0]            stockMovements: {
+[0]              orderBy: {
+[0]                createdAt: "desc"
+[0]              },
+[0]              take: 20
+[0]            }
+[0]          }
+[0]        })
+[0] 
+[0] Argument `id` is missing.
+[0]     at kn (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:29:1363)
+[0]     at Zn.handleRequestError (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:121:7102)
+[0]     at Zn.handleAndLogRequestError (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:121:6784)
+[0]     at Zn.request (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:121:6491)
+[0]     at async l (C:\rfy inventory management system\node_modules\@prisma\client\runtime\library.js:130:9778)
+[0]     at async Function.get (C:\rfy inventory management system\backend\src\services\product.service.ts:40:21)
+[0]     at async get (C:\rfy inventory management system\backend\src\controllers\products.controller.ts:14:18) {
+[0]   clientVersion: '6.8.2'
+[0] }
+[1] [2m1:52:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m1:52:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:00:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/DashboardPage.tsx[22m
+[1] [2m2:00:17 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Transform failed with 1 error:
+[1] C:/rfy inventory management system/frontend/src/pages/DashboardPage.tsx:273:81: ERROR: Unterminated regular expression
+[1]   Plugin: [35mvite:esbuild[39m
+[1]   File: [36mC:/rfy inventory management system/frontend/src/pages/DashboardPage.tsx[39m:273:81
+[1] [33m  
+[1]   [33mUnterminated regular expression[33m
+[1]   271|                  </span>
+[1]   272|                  <span>
+[1]   273|                    {product.stockQuantity} / threshold {product.lowStockThreshold}
+[1]      |                                                                                   ^
+[1]   274|                  </span>
+[1]   275|                </button>
+[1]   [39m
+[1] [2m2:00:17 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[1] C:/rfy inventory management system/frontend/src/pages/DashboardPage.tsx:273:81: ERROR: Unterminated regular expression[39m
+[1]   Plugin: [35mvite:esbuild[39m
+[1]   File: [36mC:/rfy inventory management system/frontend/src/pages/DashboardPage.tsx[39m:273:81
+[1] [33m  
+[1]   [33mUnterminated regular expression[33m
+[1]   271|                  </span>
+[1]   272|                  <span>
+[1]   273|                    {product.stockQuantity} / threshold {product.lowStockThreshold}
+[1]      |                                                                                   ^
+[1]   274|                  </span>
+[1]   275|                </button>
+[1]   [39m
+[1]       at failureErrorWithLog (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:1467:15)
+[1]       at C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:736:50
+[1]       at responseCallbacks.<computed> (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:603:9)
+[1]       at handleIncomingPacket (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:658:12)
+[1]       at Socket.readFromStdout (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:581:7)
+[1]       at Socket.emit (node:events:518:28)
+[1]       at addChunk (node:internal/streams/readable:561:12)
+[1]       at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[1]       at Readable.push (node:internal/streams/readable:392:5)
+[1]       at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+[1] [2m2:01:55 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: Transform failed with 1 error:
+[1] C:/rfy inventory management system/frontend/src/pages/DashboardPage.tsx:273:81: ERROR: Unterminated regular expression[39m
+[1]   Plugin: [35mvite:esbuild[39m
+[1]   File: [36mC:/rfy inventory management system/frontend/src/pages/DashboardPage.tsx[39m:273:81
+[1] [33m  
+[1]   [33mUnterminated regular expression[33m
+[1]   271|                  </span>
+[1]   272|                  <span>
+[1]   273|                    {product.stockQuantity} / threshold {product.lowStockThreshold}
+[1]      |                                                                                   ^
+[1]   274|                  </span>
+[1]   275|                </button>
+[1]   [39m
+[1]       at failureErrorWithLog (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:1467:15)
+[1]       at C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:736:50
+[1]       at responseCallbacks.<computed> (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:603:9)
+[1]       at handleIncomingPacket (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:658:12)
+[1]       at Socket.readFromStdout (C:\rfy inventory management system\node_modules\vite\node_modules\esbuild\lib\main.js:581:7)
+[1]       at Socket.emit (node:events:518:28)
+[1]       at addChunk (node:internal/streams/readable:561:12)
+[1]       at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[1]       at Readable.push (node:internal/streams/readable:392:5)
+[1]       at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+[1] [2m2:02:00 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/DashboardPage.tsx[22m
+[1] [2m2:02:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:03:07 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:03:22 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:03:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/DashboardPage.tsx[22m
+[1] [2m2:10:35 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:10:43 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:11:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:11:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:17:08 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:17:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:17:39 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:21:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:21:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:24:56 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[1] [2m2:25:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m2:25:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[0] 2:32:13 PM [tsx] change in ./src\services\audit.service.ts Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ suppress logs { quiet: true }
+[0] ◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[0] API server running on http://localhost:4000
+[0] 2:32:24 PM [tsx] change in ./src\services\product.service.ts Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[0] ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[0] API server running on http://localhost:4000
+[1] [2m2:32:38 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/types/api.ts[22m
+[1] [2m2:32:39 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[1] [2m2:32:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[0] 2:33:46 PM [tsx] change in ./src\services\audit.service.ts Rerunning...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ suppress logs { quiet: true }
+[0] ◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[0] API server running on http://localhost:4000
+[1] [2m2:40:26 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/App.tsx[22m
+[1] [2m2:40:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:43:57 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/DashboardPage.tsx[22m
+[1] [2m2:44:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[1] [2m2:44:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css[22m
+[1] [2m3:21:43 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[1] [2m3:27:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[0] 3:53:22 PM [tsx] change in ./src\services\summary.service.ts Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ suppress logs { quiet: true }
+[0] ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[0] API server running on http://localhost:4000
+[1] [2m3:53:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[0] 3:53:59 PM [tsx] change in ./src\services\summary.service.ts Restarting...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[0] ◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[0] API server running on http://localhost:4000
+[1] [2m3:54:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[1] [2m3:55:44 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/ProductsPage.tsx[22m
+[0] 3:57:28 PM [tsx] change in ./src\services\audit.service.ts Rerunning...
+[0] c◇ injected env (0) from ..\.env // tip: ⌘ enable debugging { debug: true }
+[0] ◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[0] API server running on http://localhost:4000
+[1] [2m3:57:49 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[1] [2m4:00:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/AuditLogPage.tsx[22m
+[1] [2m4:00:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/DashboardPage.tsx[22m
